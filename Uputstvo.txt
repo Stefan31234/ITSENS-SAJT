@@ -1,0 +1,12 @@
+--1-- Dvoklikom na fajl "index.html" otvara se sajt.
+
+--2-- Na dugme "Choose File" izabrati fajl "data.csv" koji se nalazi u istom folderu.
+
+--3-- Ispod "Choose File" dugmeta postoji CheckBox koji služi za prikaz merenja senzora na grafu i u tabeli. Takodje, pored imena 
+senzora postoji boja kojom je taj senzor označen na grafu i tabeli i moguće ju je izmeniti klikom na istu i odabirom željene boje.
+
+--4-- Sa desne strane grafa postoji View koji pokazuje statistiku(Min, Max, Avarge) za odabrani interval vremena koji je moguće podesiti
+upisom željenog intervala u formatu sekunda(celo merenje je izvršeno od 0 - 703.68).
+
+--5-- Ispod grafa se nalazi tabela na kojoj se prikazuju semplovani podaci za izabrani interval vremena. Da bi tabela bila vidljiva 
+potrebno je kliknuti na dugme "Tabla".

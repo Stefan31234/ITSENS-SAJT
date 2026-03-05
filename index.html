@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analiza merenja</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="topbar-title">Analiza merenja</div>
+
+    <div class="topbar-rightWrap">
+      <div class="topbar-right">Stefan Ljujić 68/2022</div>
+      <div class="topbar-clock" id="clock">--:--:--</div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="controls">
+      <input type="file" id="csvInput" accept=".csv">
+
+      <label>
+        Od:
+        <input type="time" id="timeFrom" step="1">
+      </label>
+
+      <label>
+        Do:
+        <input type="time" id="timeTo" step="1">
+      </label>
+
+      <button id="applyRange" disabled>Prikaži interval</button>
+      <button id="resetRange" disabled>Reset</button>
+      <button id="toggleTable" disabled>Tabela</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="layout3">
+  <div class="adsCol">
+    <div class="adSquare">Ovo je mesto za Vašu reklamu.</div>
+    <div class="adSquare">Ovo je mesto za Vašu reklamu.</div>
+  </div>
+
+  <div class="centerCol">
+    <div class="seriesCard">
+      <div id="seriesList" class="seriesList"></div>
+    </div>
+
+    <div class="chartCard">
+      <canvas id="chart"></canvas>
+    </div>
+
+    <div id="tableContainer" class="tableWrap hidden"></div>
+  </div>
+
+  <div id="statsContainer" class="statsSide"></div>
+</div>
+
+        
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
