@@ -369,12 +369,8 @@ function renderAllOrFiltered() {
   }
 }
 
-csvInput?.addEventListener("change", async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-
+async function loadCsvText(text, labelForStatus) {
   try {
-    const text = await file.text();
     parsedCsv = parseCSV(text);
 
     buildSeriesState(parsedCsv.headers);
@@ -386,12 +382,19 @@ csvInput?.addEventListener("change", async (e) => {
 
     setupSecondsInputsUX(parsedCsv.minSec, parsedCsv.maxSec);
 
-    setStatus(`Učitano: ${file.name}`);
+    setStatus(`Učitano: ${labelForStatus}`);
     renderAllOrFiltered();
   } catch (err) {
     console.error(err);
     setStatus(err?.message || "Greška pri učitavanju CSV.", true);
   }
+}
+
+csvInput?.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const text = await file.text();
+  loadCsvText(text, file.name);
 });
 
 applyBtn?.addEventListener("click", () => renderAllOrFiltered());
@@ -417,3 +420,14 @@ toggleTableBtn?.addEventListener("click", () => {
 });
 
 if (toggleTableBtn) toggleTableBtn.textContent = "Sakrij tabelu";
+
+fetch("data.CSV")
+  .then(res => {
+    if (!res.ok) throw new Error(`Ne mogu da učitam data.CSV (HTTP ${res.status})`);
+    return res.text();
+  })
+  .then(text => loadCsvText(text, "data.CSV"))
+  .catch(err => {
+    console.error(err);
+    setStatus(err?.message || "Greška pri automatskom učitavanju CSV.", true);
+  });
